@@ -49,7 +49,7 @@ export const weddingData = {
 
   telegram: {
     botToken: '9107083082:AAFZpNGnKPwpDYloQJEXaCTp4o-M8DkiNfM',
-    chatId: '1849783527',
+    chatId: ["1849783527","9088302859"],
   },
 
   firebase: {
