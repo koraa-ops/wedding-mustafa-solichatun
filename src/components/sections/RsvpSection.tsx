@@ -82,11 +82,18 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
     wishMsg: string
   ) => {
     const { botToken, chatId } = weddingData.telegram;
-    if (!botToken || !chatId) return;
+    const chatIds = (Array.isArray(chatId) ? chatId : [chatId])
+      .map((id) => String(id).trim())
+      .filter(Boolean);
+
+    if (!botToken || chatIds.length === 0) return;
+
+    const escapeHtml = (str: string) =>
+      str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     const attendanceLabel =
       attend === 'hadir'
-        ? `✅ Hadir (${guestPax} Orang)`
+        ? `✅ Hadir (${escapeHtml(guestPax)} Orang)`
         : attend === 'ragu'
         ? '❓ Masih Ragu'
         : '❌ Belum Bisa Hadir';
@@ -101,34 +108,45 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
         minute: '2-digit',
       }) + ' WIB';
 
-    const wishContent = wishMsg && wishMsg.trim() ? `"${wishMsg.trim()}"` : `_(Tanpa pesan/doa khusus)_`;
+    const wishContent =
+      wishMsg && wishMsg.trim()
+        ? `"${escapeHtml(wishMsg.trim())}"`
+        : `<i>(Tanpa pesan/doa khusus)</i>`;
 
     const text =
-      `💌 *NOTIFIKASI RSVP BARU!*\n` +
+      `💌 <b>NOTIFIKASI RSVP BARU!</b>\n` +
       `━━━━━━━━━━━━━━━━━━━\n` +
-      `👤 *Nama*: ${guestName}\n` +
-      `📋 *Status*: ${attendanceLabel}\n` +
-      `💬 *Doa & Pesan*:\n` +
+      `👤 <b>Nama</b>: ${escapeHtml(guestName)}\n` +
+      `📋 <b>Status</b>: ${attendanceLabel}\n` +
+      `💬 <b>Doa &amp; Pesan</b>:\n` +
       `${wishContent}\n\n` +
-      `⏰ *Waktu*: ${timeString}\n` +
+      `⏰ <b>Waktu</b>: ${timeString}\n` +
       `━━━━━━━━━━━━━━━━━━━\n` +
-      `_The Wedding of Mustafa & Chaca (Kun Sholichatun)_`;
+      `<i>The Wedding of Mustafa &amp; Chaca (Kun Sholichatun)</i>`;
 
-    try {
-      await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: 'Markdown',
-        }),
-      });
-    } catch (err) {
-      console.warn('Telegram notification failed:', err);
-    }
+    await Promise.allSettled(
+      chatIds.map(async (id) => {
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              chat_id: id,
+              text,
+              parse_mode: 'HTML',
+            }),
+          });
+          if (!res.ok) {
+            const errBody = await res.text();
+            console.warn(`Telegram notification failed for chat_id ${id}:`, errBody);
+          }
+        } catch (err) {
+          console.warn(`Telegram notification failed for chat_id ${id}:`, err);
+        }
+      })
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
