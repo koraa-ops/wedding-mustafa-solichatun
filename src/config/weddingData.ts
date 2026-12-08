@@ -16,6 +16,7 @@ export interface BankAccount {
   accountNumber: string;
   accountHolder: string;
   logo?: string;
+  recipient?: 'groom' | 'bride';
 }
 
 export interface StoryMilestone {
@@ -218,24 +219,28 @@ export const weddingData = {
       accountNumber: '371901041130535',
       accountHolder: 'Mustafa Masykur',
       logo: 'BRI',
+      recipient: 'groom',
     },
     {
       bankName: 'Bank Negara Indonesia (BNI)',
       accountNumber: '2048837132',
       accountHolder: 'Mustafa Masykur',
       logo: 'BNI',
+      recipient: 'groom',
     },
     {
       bankName: 'Bank Rakyat Indonesia (BRI)',
       accountNumber: '683701034660538',
       accountHolder: 'Kun Sholichatun Salimda Salsabilla',
       logo: 'BRI',
+      recipient: 'bride',
     },
     {
       bankName: 'Bank Negara Indonesia (BNI)',
       accountNumber: '2048467409',
       accountHolder: 'Kun Sholichatun Salimda Salsabilla',
       logo: 'BNI',
+      recipient: 'bride',
     },
   ] as BankAccount[],
 
