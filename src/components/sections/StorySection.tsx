@@ -56,6 +56,8 @@ export function StorySection() {
                   <img
                     src={story.image}
                     alt={story.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center transition-transform duration-500"
                   />
                 </div>

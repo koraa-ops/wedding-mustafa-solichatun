@@ -3,8 +3,56 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
 import { weddingData, type GalleryPhoto } from '../../config/weddingData';
 
+function GalleryCard({
+  photo,
+  onSelect,
+}: {
+  photo: GalleryPhoto;
+  onSelect: (photo: GalleryPhoto) => void;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  const thumbSrc = photo.thumbUrl || photo.url;
+
+  return (
+    <div
+      onClick={() => onSelect(photo)}
+      className="group relative flex-shrink-0 w-44 sm:w-56 md:w-64 aspect-[3/4] cursor-pointer overflow-hidden rounded-2xl bg-[#f3eadf] border border-[#dfa851]/35 shadow-sm transition-colors hover:border-[#8e632b]/60"
+    >
+      {!loaded && (
+        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#f6efe6] via-[#eadbc8] to-[#f6efe6]" />
+      )}
+      <img
+        ref={(el) => {
+          if (el?.complete && !loaded) setLoaded(true);
+        }}
+        src={thumbSrc}
+        alt={photo.alt}
+        width={540}
+        height={720}
+        loading="eager"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        className={`w-full h-full object-cover object-center transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+      <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3 sm:p-4">
+        {photo.caption && (
+          <span className="text-xs text-[#fef3c7] font-serif line-clamp-2">
+            {photo.caption}
+          </span>
+        )}
+        <div className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-[#f5d089]">
+          <ZoomIn className="w-4 h-4" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function GallerySection() {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const [fullLoadedId, setFullLoadedId] = useState<number | null>(null);
 
   const photos = weddingData.gallery;
   const mid = Math.ceil(photos.length / 2);
@@ -28,28 +76,7 @@ export function GallerySection() {
   const row2Loop = [...row2Half, ...row2Half];
 
   const renderCard = (photo: GalleryPhoto, key: string) => (
-    <div
-      key={key}
-      onClick={() => setSelectedPhoto(photo)}
-      className="group relative flex-shrink-0 w-44 sm:w-56 md:w-64 aspect-[3/4] cursor-pointer overflow-hidden rounded-2xl bg-[#faf4ed] border border-[#dfa851]/35 shadow-sm transition-colors hover:border-[#8e632b]/60"
-    >
-      <img
-        src={photo.url}
-        alt={photo.alt}
-        className="w-full h-full object-cover object-center"
-        loading="lazy"
-      />
-      <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3 sm:p-4">
-        {photo.caption && (
-          <span className="text-xs text-[#fef3c7] font-serif line-clamp-2">
-            {photo.caption}
-          </span>
-        )}
-        <div className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-[#f5d089]">
-          <ZoomIn className="w-4 h-4" />
-        </div>
-      </div>
-    </div>
+    <GalleryCard key={key} photo={photo} onSelect={setSelectedPhoto} />
   );
 
   return (
@@ -121,11 +148,24 @@ export function GallerySection() {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-full h-full max-h-[75vh] flex items-center justify-center bg-stone-100">
+              <div className="relative w-full h-full max-h-[75vh] flex items-center justify-center bg-stone-100">
+                {selectedPhoto.thumbUrl && fullLoadedId !== selectedPhoto.id && (
+                  <img
+                    src={selectedPhoto.thumbUrl}
+                    alt={selectedPhoto.alt}
+                    className="max-h-[75vh] w-auto max-w-full object-contain blur-[1px]"
+                  />
+                )}
                 <img
                   src={selectedPhoto.url}
                   alt={selectedPhoto.alt}
-                  className="max-h-[75vh] w-auto max-w-full object-contain"
+                  decoding="async"
+                  onLoad={() => setFullLoadedId(selectedPhoto.id)}
+                  className={`max-h-[75vh] w-auto max-w-full object-contain ${
+                    selectedPhoto.thumbUrl && fullLoadedId !== selectedPhoto.id
+                      ? 'absolute inset-0 m-auto opacity-0'
+                      : 'opacity-100'
+                  } transition-opacity duration-200`}
                 />
               </div>
 

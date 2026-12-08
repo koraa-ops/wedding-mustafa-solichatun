@@ -28,6 +28,7 @@ export interface StoryMilestone {
 export interface GalleryPhoto {
   id: number;
   url: string;
+  thumbUrl?: string;
   caption: string;
   alt: string;
 }
@@ -142,60 +143,70 @@ export const weddingData = {
     {
       id: 1,
       url: './images/gallery/gallery-1.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-1.jpg',
       caption: 'Saling menyimak lantunan ayat suci di taman masjid yang teduh',
       alt: 'Mustafa & Chaca membaca Al-Quran bersama di taman masjid',
     },
     {
       id: 2,
       url: './images/gallery/gallery-2.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-2.jpg',
       caption: 'Duduk bersama di pelataran masjid dengan niat suci menyempurnakan ibadah',
       alt: 'Mustafa & Chaca di tangga pintu masjid',
     },
     {
       id: 3,
       url: './images/gallery/gallery-3.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-3.jpg',
       caption: 'Menatap masa depan bersama dengan senyum penuh syukur dan harapan',
       alt: 'Mustafa & Chaca tersenyum menatap ke depan',
     },
     {
       id: 4,
       url: './images/gallery/gallery-4.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-4.jpg',
       caption: 'Menyambut hari bahagia dari dua sisi koridor menuju satu tujuan',
       alt: 'Mustafa & Chaca di koridor pelataran masjid',
     },
     {
       id: 5,
       url: './images/gallery/gallery-5.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-5.jpg',
       caption: 'Mengabdi bersama mendidik generasi di ruang kelas yang hangat',
       alt: 'Mustafa & Chaca berfoto bersama siswa-siswi di kelas',
     },
     {
       id: 6,
       url: './images/gallery/gallery-6.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-6.jpg',
       caption: 'Mendampingi siswa belajar dan membaca dengan penuh ketelatenan',
       alt: 'Mustafa & Chaca membimbing siswa membaca di pojok baca kelas',
     },
     {
       id: 7,
       url: './images/gallery/gallery-7.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-7.jpg',
       caption: 'Berbagi ilmu dan bertukar cerita di sela kegiatan belajar mengajar',
       alt: 'Mustafa & Chaca berdiskusi saat mendampingi siswa belajar',
     },
     {
       id: 8,
       url: './images/gallery/gallery-8.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-8.jpg',
       caption: 'Tawa ceria bersama murid-murid tercinta yang turut mendoakan',
       alt: 'Mustafa & Chaca tersenyum ceria bersama para siswa',
     },
     {
       id: 9,
       url: './images/gallery/gallery-9.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-9.jpg',
       caption: 'Kebersamaan hangat dan doa tulus dari keluarga kecil di sekolah',
       alt: 'Mustafa & Chaca berpose kompak bersama murid-murid di kelas',
     },
     {
       id: 10,
       url: './images/gallery/gallery-10.jpg',
+      thumbUrl: './images/gallery/thumbs/gallery-10.jpg',
       caption: 'Keceriaan anak-anak didik mengiringi langkah kami menuju pelaminan',
       alt: 'Mustafa & Chaca dikelilingi keceriaan siswa-siswi di kelas',
     },

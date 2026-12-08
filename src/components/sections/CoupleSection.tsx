@@ -60,6 +60,7 @@ export function CoupleSection() {
             <img
               src={weddingData.groom.photo}
               alt={weddingData.groom.fullName}
+              decoding="async"
               className="w-full h-full object-cover object-top rounded-t-full rounded-b-2xl shadow-sm p-2"
             />
           </div>
@@ -115,6 +116,7 @@ export function CoupleSection() {
             <img
               src={weddingData.bride.photo}
               alt={weddingData.bride.fullName}
+              decoding="async"
               className="w-full h-full object-cover object-top rounded-t-full rounded-b-2xl shadow-sm p-2"
             />
           </div>

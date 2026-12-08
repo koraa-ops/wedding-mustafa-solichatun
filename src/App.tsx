@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useGuestName } from './hooks/useGuestName';
 import { useAudio } from './hooks/useAudio';
 import { weddingData } from './config/weddingData';
@@ -22,6 +22,25 @@ export function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const { isPlaying, playAudio, toggleAudio } = useAudio(weddingData.music.url);
+
+  // Quietly preload couple photos & lightweight gallery thumbnails while guest views the cover
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const urlsToPreload = [
+        weddingData.groom.photo,
+        weddingData.bride.photo,
+        ...weddingData.stories.map((s) => s.image).filter(Boolean),
+        ...weddingData.gallery.map((p) => p.thumbUrl || p.url),
+      ];
+      urlsToPreload.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    }, 1200);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
