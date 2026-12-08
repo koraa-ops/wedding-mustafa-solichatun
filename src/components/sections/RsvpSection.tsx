@@ -93,10 +93,10 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
 
     const attendanceLabel =
       attend === 'hadir'
-        ? `✅ Hadir (${escapeHtml(guestPax)} Orang)`
+        ? `Hadir (${escapeHtml(guestPax)} Orang)`
         : attend === 'ragu'
-        ? '❓ Masih Ragu'
-        : '❌ Belum Bisa Hadir';
+        ? 'Masih Ragu'
+        : 'Belum Bisa Hadir';
 
     const now = new Date();
     const timeString =
@@ -114,11 +114,11 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
         : `<i>(Tanpa pesan/doa khusus)</i>`;
 
     const text =
-      `💌 <b>NOTIFIKASI RSVP BARU!</b>\n` +
+      `<b>RSVP baru</b>\n` +
       `━━━━━━━━━━━━━━━━━━━\n` +
-      `👤 <b>Nama</b>: ${escapeHtml(guestName)}\n` +
-      `📋 <b>Status</b>: ${attendanceLabel}\n` +
-      `💬 <b>Doa &amp; Pesan</b>:\n` +
+      `<b>Nama</b>: ${escapeHtml(guestName)}\n` +
+      `<b>Status</b>: ${attendanceLabel}\n` +
+      `<b>Doa &amp; Pesan</b>:\n` +
       `${wishContent}\n\n` +
       `⏰ <b>Waktu</b>: ${timeString}\n` +
       `━━━━━━━━━━━━━━━━━━━\n` +
@@ -190,26 +190,26 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
       // ignore
     }
 
-    onSuccessToast('Terima kasih! Doa dan konfirmasi kehadiran Anda telah terkirim.');
+    onSuccessToast('Terima kasih. Doa dan konfirmasi kehadiran Anda telah terkirim.');
   };
 
   const getAttendanceBadge = (status: 'hadir' | 'tidak_hadir' | 'ragu') => {
     switch (status) {
       case 'hadir':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 border border-emerald-500/40 text-emerald-700">
+          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 border border-emerald-500/40 text-emerald-700">
             <CheckCircle className="w-3 h-3" /> Hadir
           </span>
         );
       case 'ragu':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 border border-amber-500/40 text-amber-700">
+          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 border border-amber-500/40 text-amber-700">
             <HelpCircle className="w-3 h-3" /> Masih Ragu
           </span>
         );
       case 'tidak_hadir':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 border border-rose-500/40 text-rose-700">
+          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 border border-rose-500/40 text-rose-700">
             <XCircle className="w-3 h-3" /> Belum Hadir
           </span>
         );
@@ -226,15 +226,15 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
           viewport={{ once: true }}
           className="inline-block"
         >
-          <span className="font-cinzel text-xs tracking-[0.25em] uppercase text-[#8e632b] font-semibold">
+          <span className="font-serif text-xs text-[#8e632b] font-medium">
             RSVP &amp; Wishes
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#2d1b22] font-bold mt-2">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#2d1b22] font-medium mt-2">
             Konfirmasi &amp; Doa Restu
           </h2>
           <div className="w-16 h-0.5 bg-[#c99557] mx-auto mt-3" />
         </motion.div>
-        <p className="max-w-md mx-auto text-xs sm:text-sm text-[#5a3e48] mt-4 font-light">
+        <p className="max-w-md mx-auto text-xs sm:text-sm text-[#5a3e48] mt-4 ">
           Mohon konfirmasi kehadiran Anda agar kami dapat mempersiapkan jamuan terbaik untuk Anda.
         </p>
       </div>
@@ -246,9 +246,9 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="p-6 sm:p-8 rounded-3xl glass-card"
+          className="p-6 sm:p-8 rounded-2xl glass-card"
         >
-          <h3 className="font-serif text-xl font-bold text-[#2d1b22] mb-6 flex items-center gap-2">
+          <h3 className="font-serif text-xl font-medium text-[#2d1b22] mb-6 flex items-center gap-2">
             <MessageSquareHeart className="w-5 h-5 text-[#b38238]" />
             <span>Kirim Ucapan &amp; RSVP</span>
           </h3>
@@ -256,7 +256,7 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name Input */}
             <div>
-              <label className="block text-xs uppercase font-semibold tracking-wider text-[#8e632b] mb-1.5">
+              <label className="block text-xs font-medium text-[#8e632b] mb-2">
                 Nama Lengkap
               </label>
               <input
@@ -265,13 +265,13 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Masukkan nama Anda..."
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#dfa851]/40 text-[#2d1b22] placeholder-stone-400 text-sm focus:outline-none focus:border-[#b38238]"
+                className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfa851]/40 text-[#2d1b22] placeholder-stone-400 text-sm focus:outline-none focus:border-[#b38238]"
               />
             </div>
 
             {/* Attendance Radio */}
             <div>
-              <label className="block text-xs uppercase font-semibold tracking-wider text-[#8e632b] mb-1.5">
+              <label className="block text-xs font-medium text-[#8e632b] mb-2">
                 Konfirmasi Kehadiran
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -284,9 +284,9 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
                     key={opt.value}
                     type="button"
                     onClick={() => setAttendance(opt.value as any)}
-                    className={`py-2 px-1 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                    className={`py-2 px-1 rounded-xl text-xs font-medium border transition cursor-pointer ${
                       attendance === opt.value
-                        ? 'bg-gradient-to-r from-[#b38238] to-[#dfa851] border-[#b38238] text-white shadow-sm'
+                        ? 'bg-[#8e632b] border-[#b38238] text-white shadow-sm'
                         : 'bg-white border-[#dfa851]/35 text-[#5a3e48] hover:bg-[#faf4ed]'
                     }`}
                   >
@@ -299,13 +299,13 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
             {/* Pax Selector */}
             {attendance === 'hadir' && (
               <div>
-                <label className="block text-xs uppercase font-semibold tracking-wider text-[#8e632b] mb-1.5">
+                <label className="block text-xs font-medium text-[#8e632b] mb-2">
                   Jumlah Tamu
                 </label>
                 <select
                   value={pax}
                   onChange={(e) => setPax(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#dfa851]/40 text-[#2d1b22] text-sm focus:outline-none focus:border-[#b38238]"
+                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfa851]/40 text-[#2d1b22] text-sm focus:outline-none focus:border-[#b38238]"
                 >
                   <option value="1">1 Orang</option>
                   <option value="2">2 Orang</option>
@@ -317,25 +317,25 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
 
             {/* Message Textarea (Optional) */}
             <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs uppercase font-semibold tracking-wider text-[#8e632b]">
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-medium text-[#8e632b]">
                   Doa Restu &amp; Pesan
                 </label>
-                <span className="text-[10px] text-[#8e632b]/70 font-medium italic">(Opsional)</span>
+                <span className="text-[11px] text-[#8e632b]/70 font-medium">(Opsional)</span>
               </div>
               <textarea
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tuliskan ucapan dan doa terbaik Anda (boleh dikosongkan)..."
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#dfa851]/40 text-[#2d1b22] placeholder-stone-400 text-sm focus:outline-none focus:border-[#b38238] resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-white border border-[#dfa851]/40 text-[#2d1b22] placeholder-stone-400 text-sm focus:outline-none focus:border-[#b38238] resize-none"
               />
             </div>
 
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full py-3 rounded-full font-semibold text-xs tracking-wider uppercase text-white bg-gradient-to-r from-[#b38238] via-[#dfa851] to-[#b38238] hover:brightness-110 transition shadow-md shadow-[#b38238]/20 flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
+              className="w-full py-3 rounded-full font-medium text-xs text-white bg-[#8e632b] hover:bg-[#7a5424] transition shadow-sm flex items-center justify-center gap-2 active:scale-98 cursor-pointer"
             >
               <Send className="w-4 h-4 text-white" />
               <span>Kirim Konfirmasi &amp; Doa</span>
@@ -349,13 +349,13 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="p-6 sm:p-8 rounded-3xl glass-card flex flex-col h-[520px]"
+          className="p-5 sm:p-8 rounded-2xl glass-card flex flex-col max-h-[440px] sm:max-h-[520px]"
         >
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#dfa851]/30">
-            <h3 className="font-serif text-xl font-bold text-[#2d1b22]">
+            <h3 className="font-serif text-xl font-medium text-[#2d1b22]">
               Doa &amp; Ucapan ({wishes.length})
             </h3>
-            <span className="text-[10px] text-[#8e632b] uppercase tracking-wider font-semibold">
+            <span className="text-[11px] text-[#8e632b] font-medium">
               Live Feed
             </span>
           </div>
@@ -365,18 +365,18 @@ export function RsvpSection({ initialGuestName = '', onSuccessToast }: RsvpSecti
             {wishes.map((w: WishMessage) => (
               <div
                 key={w.id}
-                className="p-3.5 rounded-2xl bg-[#faf4ed]/90 border border-[#dfa851]/25 flex flex-col gap-1.5 shadow-2xs"
+                className="p-4 rounded-2xl bg-[#faf4ed]/90 border border-[#dfa851]/25 flex flex-col gap-2 "
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-[#2d1b22] font-serif">
+                  <h4 className="text-sm font-medium text-[#2d1b22] font-serif">
                     {w.name}
                   </h4>
                   {getAttendanceBadge(w.attendance)}
                 </div>
-                <p className="text-xs text-[#5a3e48] font-light leading-relaxed">
+                <p className="text-xs text-[#5a3e48] leading-relaxed">
                   {w.message}
                 </p>
-                <span className="text-[10px] text-stone-400 mt-0.5">
+                <span className="text-[11px] text-stone-400 mt-0.5">
                   {w.timestamp}
                 </span>
               </div>

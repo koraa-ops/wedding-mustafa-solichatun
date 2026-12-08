@@ -55,8 +55,8 @@ export function App() {
       {/* 2. Main Invitation Content (Revealed upon Opening) */}
       {isOpened && (
         <>
-          {/* Subtle 3D Ambient Background Layer (Floating rose petals & glowing sparkles) */}
-          <div className="fixed inset-0 pointer-events-none z-0 opacity-60">
+          {/* Ambient petals, limited to the first screen */}
+          <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 opacity-60">
             <RomanticScene3D interactivePetalsOnly={true} />
           </div>
 
@@ -73,7 +73,7 @@ export function App() {
           />
 
           {/* Main Content Sections */}
-          <main className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+          <main className="relative z-10 max-w-5xl mx-auto px-3 sm:px-6">
             <HeroSection />
             <CoupleSection />
             <EventSection onCopyAddress={(addr) => handleCopyText(addr, 'Alamat Lokasi Acara')} />

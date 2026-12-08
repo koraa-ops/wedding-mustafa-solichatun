@@ -22,7 +22,7 @@ export function BottomNav({ activeSection }: BottomNavProps) {
   };
 
   return (
-    <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-fit px-3 py-2 rounded-full bg-white/90 backdrop-blur-xl border border-[#dfa851]/45 shadow-2xl shadow-[#8e632b]/20 flex items-center gap-1.5 sm:gap-3">
+    <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-24px)] px-2 sm:px-3 py-2 rounded-full bg-white/95 border border-[#dfa851]/45 shadow-sm flex items-center gap-1 sm:gap-2">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = activeSection === item.id;
@@ -30,14 +30,15 @@ export function BottomNav({ activeSection }: BottomNavProps) {
           <button
             key={item.id}
             onClick={() => scrollTo(item.id)}
-            className={`flex flex-col items-center justify-center py-1 px-2.5 sm:px-3 rounded-full transition-all text-xs cursor-pointer ${
+            aria-label={item.label}
+            className={`flex flex-col items-center justify-center py-1.5 px-2.5 sm:px-3 rounded-full transition-colors text-xs cursor-pointer ${
               isActive
-                ? 'text-white bg-gradient-to-r from-[#b38238] to-[#dfa851] shadow-xs'
-                : 'text-[#6b4e3d] hover:text-[#b38238]'
+                ? 'text-white bg-[#8e632b]'
+                : 'text-[#6b4e3d] hover:text-[#8e632b]'
             }`}
           >
-            <Icon className="w-4 h-4 mb-0.5" />
-            <span className="text-[10px] hidden sm:inline tracking-wider font-semibold">
+            <Icon className="w-4 h-4 sm:mb-0.5" />
+            <span className="text-[11px] hidden sm:inline font-medium">
               {item.label}
             </span>
           </button>

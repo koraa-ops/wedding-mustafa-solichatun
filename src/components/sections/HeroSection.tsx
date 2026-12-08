@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronDown, Heart, Sparkles } from 'lucide-react';
+import { ChevronDown, Heart } from 'lucide-react';
 import { CountdownTimer } from '../ui/CountdownTimer';
 import { weddingData } from '../../config/weddingData';
 
@@ -14,14 +14,13 @@ export function HeroSection() {
         transition={{ duration: 0.8 }}
         className="flex items-center gap-3 mb-2"
       >
-        <span className="w-12 sm:w-20 h-[1px] bg-gradient-to-r from-transparent to-[#c99557]" />
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#dfa851]/40 shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#dfa851]" />
-          <span className="font-cinzel text-[11px] tracking-[0.25em] uppercase text-[#8e632b] font-semibold">
+        <span className="w-12 sm:w-20 h-px bg-[#c99557]" />
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#dfa851]/40 ">
+          <span className="font-serif text-[11px] text-[#8e632b] font-medium">
             Walimatul 'Ursy
           </span>
         </div>
-        <span className="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-[#c99557]" />
+        <span className="w-12 sm:w-20 h-px bg-[#c99557]" />
       </motion.div>
 
       {/* Main Couple Calligraphy & Typography */}
@@ -33,17 +32,17 @@ export function HeroSection() {
         className="my-3 relative"
       >
         <h1 className="font-script text-5xl sm:text-7xl md:text-8xl py-2 relative z-10 leading-tight">
-          <span className="bg-gradient-to-r from-[#942b3b] via-[#b43e52] to-[#842338] bg-clip-text text-transparent font-bold">
+          <span className="text-[#842338] font-medium">
             {weddingData.groom.nickName}
           </span>
           <span className="font-serif text-3xl sm:text-5xl text-[#c99557] mx-3 sm:mx-4 font-normal">
             &amp;
           </span>
-          <span className="bg-gradient-to-r from-[#942b3b] via-[#b43e52] to-[#842338] bg-clip-text text-transparent font-bold">
+          <span className="text-[#842338] font-medium">
             {weddingData.bride.nickName}
           </span>
         </h1>
-        <p className="font-serif text-sm sm:text-base text-[#6b4e3d] tracking-wide mt-1 font-semibold">
+        <p className="font-serif text-sm sm:text-base text-[#6b4e3d] mt-1 font-medium">
           {weddingData.groom.fullName} &amp; {weddingData.bride.fullName}
         </p>
       </motion.div>
@@ -53,7 +52,7 @@ export function HeroSection() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ delay: 0.3 }}
-        className="font-serif text-sm sm:text-base text-[#8e632b] tracking-wider mb-2 font-medium"
+        className="font-serif text-sm sm:text-base text-[#8e632b] mb-2 font-medium"
       >
         {weddingData.weddingDateDisplay}
       </motion.p>
@@ -78,22 +77,22 @@ export function HeroSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.5 }}
-        className="relative max-w-xl w-full mx-auto mt-6 p-6 sm:p-8 rounded-3xl glass-card text-center"
+        className="relative max-w-xl w-full mx-auto mt-6 p-6 sm:p-8 rounded-2xl glass-card text-center"
       >
         <div className="flex justify-center mb-3">
           <Heart className="w-5 h-5 text-[#b43e52] fill-[#b43e52]/30" />
         </div>
-        <p className="text-xs sm:text-sm leading-relaxed text-[#4a343b] font-serif italic">
+        <p className="text-xs sm:text-sm leading-relaxed text-[#4a343b] font-serif">
           "{weddingData.quote.text}"
         </p>
-        <p className="font-serif text-xs font-bold text-[#8e632b] mt-3 tracking-widest uppercase">
+        <p className="font-serif text-xs font-medium text-[#8e632b] mt-3">
           {weddingData.quote.source}
         </p>
       </motion.div>
 
       {/* Scroll Down Indicator */}
-      <div className="mt-8 flex flex-col items-center gap-1 opacity-70 animate-bounce">
-        <span className="text-[10px] tracking-widest uppercase text-[#8e632b] font-medium">Gulir ke bawah</span>
+      <div className="mt-8 flex flex-col items-center gap-1 opacity-70">
+        <span className="text-[11px] text-[#8e632b] font-medium">Gulir ke bawah</span>
         <ChevronDown className="w-4 h-4 text-[#c99557]" />
       </div>
     </section>
